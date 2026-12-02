@@ -15,18 +15,16 @@
   },
   {
     "label": "tree-sitter test $ZED_SYMBOL",
-    "command": "./node_modules/.bin/tree-sitter",
+    "command": "node",
     "shell": { "program": "sh" },
     "env": {
       "TS_CORPUS_FILENAME": "$ZED_FILENAME",
       "TS_CORPUS_TEST_NAME": "$ZED_SYMBOL"
     },
     "args": [
-      "test",
-      "--include",
-      "\"^$TS_CORPUS_TEST_NAME$\"",
-      "--file-name",
-      "\"$TS_CORPUS_FILENAME\""
+      "-e",
+      // Escape the title for Tree-sitter’s regex and pass both values as literal arguments.
+      "'const {spawnSync} = require(\"node:child_process\");\nconst title = process.env.TS_CORPUS_TEST_NAME.replace(/[.*+?^{}$()|[\\]\\\\]/g, \"\\\\$&\");\nconst result = spawnSync(\"./node_modules/.bin/tree-sitter\", [\"test\", \"--include\", \"^\" + title + \"$\", \"--file-name\", process.env.TS_CORPUS_FILENAME], {stdio: \"inherit\"});\nif (result.error) throw result.error;\nprocess.exitCode = result.status ?? 1;'"
     ],
     "tags": ["tree-sitter-test"]
   }
