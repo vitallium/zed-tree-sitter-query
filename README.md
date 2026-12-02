@@ -112,6 +112,11 @@ captures follow a fallback system (e.g., `@type.super` falls back to `@type`).
 - outline and navigation support
 - runnables: run specific tests, or all tests in a file
 
+Use unique filenames within the corpus, even across subdirectories. Tree-sitter's
+`--file-name` matches only the basename, so running `corpus/a/shared.txt` can also
+run tests in `corpus/b/shared.txt`. The same file filter applies when running a
+specific test: if the title matches in both files, both tests can run.
+
 ### Configuration
 
 To enable support for Tree-sitter tests, add the following entry to `file_types`
