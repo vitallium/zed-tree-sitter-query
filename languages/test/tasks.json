@@ -2,23 +2,31 @@
   {
     "label": "tree-sitter test $ZED_FILENAME",
     "command": "./node_modules/.bin/tree-sitter",
+    "shell": { "program": "sh" },
+    // Let the shell expand the alias after parsing the command.
+    "env": { "TS_CORPUS_FILENAME": "$ZED_FILENAME" },
     "args": [
       "test",
       "--file-name",
       // just file name (aka basename); --file-name does not support paths + filenames
-      "\"$ZED_FILENAME\""
+      "\"$TS_CORPUS_FILENAME\""
     ],
     "tags": ["tree-sitter-test-file"]
   },
   {
     "label": "tree-sitter test $ZED_SYMBOL",
     "command": "./node_modules/.bin/tree-sitter",
+    "shell": { "program": "sh" },
+    "env": {
+      "TS_CORPUS_FILENAME": "$ZED_FILENAME",
+      "TS_CORPUS_TEST_NAME": "$ZED_SYMBOL"
+    },
     "args": [
       "test",
       "--include",
-      "\"^$ZED_SYMBOL$\"",
+      "\"^$TS_CORPUS_TEST_NAME$\"",
       "--file-name",
-      "\"$ZED_FILENAME\""
+      "\"$TS_CORPUS_FILENAME\""
     ],
     "tags": ["tree-sitter-test"]
   }
