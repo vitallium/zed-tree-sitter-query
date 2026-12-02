@@ -46,7 +46,16 @@ class CorpusRunnables(unittest.TestCase):
     def test_title_reaches_cli_without_shell_expansion(self):
         self.assertEqual(
             run_task("tree-sitter-test", "sample file.txt", "Parses $Q"),
-            ["test", "--include", "^Parses $Q$", "--file-name", "sample file.txt"],
+            ["test", "--include", r"^Parses \$Q$", "--file-name", "sample file.txt"],
+        )
+
+    def test_title_regex_selects_only_the_literal_title(self):
+        args = run_task("tree-sitter-test", "example.txt", "Parses (empty)")
+        pattern = args[args.index("--include") + 1]
+        titles = ["Parses (empty)", "Parses empty", "Parses (empty) again"]
+        self.assertEqual(
+            [title for title in titles if re.search(pattern, title)],
+            ["Parses (empty)"],
         )
 
 
